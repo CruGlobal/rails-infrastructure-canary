@@ -15,7 +15,7 @@ Repo-specific specialist lane (not one of the six core agents). It covers how th
 
 **Gemfile pins, floors and boot guards**
 
-- Every pin or floor needs a comment saying why and when it can be removed. Current pins: `puma "= 7.2.1"` (exact, no comment today), `ruby-vips ">= 2.2.1"` (commented), `sidekiq "~> 7.3"`, `ougai "~> 1.7"`, `dogstatsd-ruby "~> 5.3"`, `rails "~> 8.1.4"`
+- Every pin or floor needs a comment saying why and when it can be removed. Current pins: `puma ">= 5.0"` (floor only, commented; an exact puma pin would stop security bumps reaching the lock), `ruby-vips ">= 2.2.1"` (commented), `sidekiq "~> 7.3"`, `ougai "~> 1.7"`, `dogstatsd-ruby "~> 5.3"`, `rails "~> 8.1.4"`
 - A Rails security bump must ship together with any gem its boot guard needs. Rails 8.0.5.1+ refuses to boot unless ruby-vips >= 2.2.1 AND system libvips >= 8.13 (CVE-2026-66066). Look for a Rails/activestorage bump that lowers or drops the `ruby-vips` floor, or a lockfile regeneration that moves `ruby-vips` backward
 - Look for: `Gemfile.lock` changes with no matching `Gemfile` reason (transitive major floats, for example minitest 6, which drops `minitest/mock`); `BUNDLED WITH` changing (the Dockerfile installs that exact bundler version via `awk`); the `PLATFORMS` list losing `x86_64-linux-musl` (the alpine image) or gaining one without need
 - Private source: the `source "https://gems.contribsys.com/"` block for `sidekiq-pro` stays scoped to that block
